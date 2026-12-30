@@ -10,7 +10,7 @@
 Tweetalige **Antigravity-plugin** en kopieerbare **Gemini Skill** voor Nederlands en Engels.
 
 <p>
-  <img src="https://img.shields.io/badge/versie-0.1.0-0F6CBD?style=flat-square" alt="Versie 0.1.0" />
+  <img src="https://img.shields.io/badge/versie-0.1.1-0F6CBD?style=flat-square" alt="Versie 0.1.1" />
   <img src="https://img.shields.io/badge/Antigravity-plugin-0F6CBD?style=flat-square" alt="Antigravity-plugin" />
   <img src="https://img.shields.io/badge/Talen-NL_%7C_EN-0078D4?style=flat-square" alt="Talen Nederlands en Engels" />
   <img src="https://img.shields.io/badge/Licentie-MIT-2EA44F?style=flat-square" alt="Licentie MIT" />

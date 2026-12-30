@@ -1,5 +1,15 @@
 # Changelog
 
+## [v0.1.1] — 30-12-2026
+
+### Toegevoegd
+- Importeerbare Google Gemini Skill toegevoegd voor direct gebruik op het tabblad Vaardigheden, zonder verwijzingen naar BetterDutchie of ontwikkelomgevingen.
+- Automatische regeleinderegels toegevoegd zodat het installatiescript op macOS en Linux goed blijft werken.
+
+### Gewijzigd
+- Kernregels aangescherpt met een duidelijke taakverdeling met BetterDutchie en minder onnodige pauzes bij zelfstandige taken.
+- Gemini Skill-instructies met kopieerbaar blok verplaatst naast de Antigravity-installatie in beide handleidingen.
+
 ## [v0.1.0] — 30-12-2026
 
 ### Toegevoegd
