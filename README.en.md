@@ -10,7 +10,7 @@
 Standalone plugins for **Google Antigravity** and **Claude Code**, plus one universal prompt and ready-to-upload **Skills** for **Claude** and **Gemini**.
 
 <p>
-  <img src="https://img.shields.io/badge/version-0.3.0-0F6CBD?style=flat-square" alt="Version 0.3.0" />
+  <img src="https://img.shields.io/badge/version-0.3.1-0F6CBD?style=flat-square" alt="Version 0.3.1" />
   <img src="https://img.shields.io/badge/Plugins-Antigravity_%7C_Claude_Code-0F6CBD?style=flat-square" alt="Plugins for Antigravity and Claude Code" />
   <img src="https://img.shields.io/badge/Languages-EN_%7C_NL-0078D4?style=flat-square" alt="Languages English and Dutch" />
   <img src="https://img.shields.io/badge/License-MIT-2EA44F?style=flat-square" alt="License MIT" />
@@ -47,7 +47,7 @@ Standalone plugins for **Google Antigravity** and **Claude Code**, plus one univ
 ## 🌟 Highlights
 
 - **Answer first:** the conclusion, command, or fix goes on line one
-- **Always on with zero extra turns:** `rules/AGENTS.md` in Antigravity (~200 tokens) and a standalone `SessionStart` hook in Claude Code
+- **Always on with zero extra turns:** `rules/AGENTS.md` in Antigravity (~145 tokens) and a Windows-safe `SessionStart` hook in Claude Code
 - **Two isolated plugins:** Antigravity and Claude Code each load only their own files with no duplicate rules
 - **One universal base prompt:** paste one compact block into profile settings for Claude, Gemini, and other AI apps
 - **Ready-to-upload Skills:** direct download for [`tldr.zip`](https://github.com/projectmark/TLDR/raw/main/claude-skill/tldr.zip) (Claude) and [`SKILL.md`](https://github.com/projectmark/TLDR/blob/main/gemini-skill/tldr/SKILL.md) (Gemini)
@@ -55,18 +55,18 @@ Standalone plugins for **Google Antigravity** and **Claude Code**, plus one univ
 
 ## ℹ️ Overview
 
-In Antigravity and Claude Code, an on-demand skill wastes an extra tool turn just to read its own file. **TL;DR** stays always on there with zero extra turns. For Claude, Gemini, and other AI apps, pick either the always-on universal base prompt or a standalone skill for on-demand use.
+In Antigravity and Claude Code, an on-demand skill wastes an extra tool turn just to read its own file. **TL;DR** stays always on there with zero extra turns. For Claude (app) and Gemini (app), the **universal base prompt** in your profile or Custom Style is the fastest and lowest-token choice (zero extra turns). Use the standalone skill only if you prefer activating **TL;DR** on demand.
 
 | Component | Path | Purpose |
 | :--- | :--- | :--- |
-| **Core rules (Antigravity)** | `rules/AGENTS.md` | Always-on rules for structure, length, and pace (~200 tokens) |
+| **Core rules (shared source)** | `rules/AGENTS.md` | Compact rules for structure, length, and pace (~145 tokens), shared by Antigravity and Claude Code |
 | **Antigravity manifest** | `plugin.json` | Antigravity metadata and starter prompts |
 | **Claude Code manifest** | [`.claude-plugin/plugin.json`](https://github.com/projectmark/TLDR/blob/main/.claude-plugin/plugin.json) | Standalone plugin manifest pointing to `claude-skill/` and `claude-hooks/` |
 | **Claude Code marketplace** | [`.claude-plugin/marketplace.json`](https://github.com/projectmark/TLDR/blob/main/.claude-plugin/marketplace.json) | Single-plugin marketplace for Claude Code older than `v2.1.337` |
-| **Claude Code hook** | [`claude-hooks/`](https://github.com/projectmark/TLDR/tree/main/claude-hooks) | `SessionStart` hook that injects the core rules at session start |
-| **Claude Skill + zip** | [`claude-skill/tldr.zip`](https://github.com/projectmark/TLDR/raw/main/claude-skill/tldr.zip) | Ready-to-upload zip with `tldr/SKILL.md` at the archive root |
+| **Claude Code hook** | [`claude-hooks/`](https://github.com/projectmark/TLDR/tree/main/claude-hooks) | Windows-safe `SessionStart` hook that injects `rules/AGENTS.md` directly at session start |
+| **Claude Skill + zip** | [`claude-skill/tldr.zip`](https://github.com/projectmark/TLDR/raw/main/claude-skill/tldr.zip) | Manual-only Claude Code skill and ready-to-upload Claude.ai zip (`tldr/SKILL.md` at archive root) |
 | **Gemini Skill** | [`gemini-skill/tldr/SKILL.md`](https://github.com/projectmark/TLDR/blob/main/gemini-skill/tldr/SKILL.md) | Importable Google Gemini skill with no YAML frontmatter |
-| **Install scripts** | [`scripts/`](https://github.com/projectmark/TLDR/tree/main/scripts) | Local Antigravity install helpers for Windows, macOS, and Linux |
+| **Sync & install scripts** | [`scripts/`](https://github.com/projectmark/TLDR/tree/main/scripts) | Sync script for Claude artifacts (`sync-skills.ps1`) and local Antigravity install helpers |
 | **Icon** | `assets/logo.svg` | Fluent 2 icon for the plugin list |
 | **License** | `LICENSE` | MIT license with attribution to `ayghri/i-have-adhd` |
 
@@ -131,9 +131,7 @@ Run the same command again to update. Toggle **TL;DR** live under **Customizatio
 
 ### Claude Code
 
-**TL;DR** ships as a fully separate Claude Code plugin (its own manifest, `claude-skill/`, and `claude-hooks/`). The `SessionStart` hook injects the rules whenever a session starts, resumes, clears, or compacts — with zero extra tool calls. The skill is also available on demand as `/tldr:tldr`.
-
-**Requirement:** `node` (Node.js) on your `PATH` for the startup hook.
+**TL;DR** ships as a fully separate Claude Code plugin (its own manifest, `claude-skill/`, and `claude-hooks/`). The `SessionStart` hook reads `rules/AGENTS.md` directly whenever a session starts, resumes, clears, or compacts — with no Node.js or extra dependencies, zero extra tool calls, and reliable execution on Windows, macOS, and Linux. `claude-skill/tldr/SKILL.md` sets `disable-model-invocation: true` so the rules are never loaded twice while keeping `/tldr:tldr` manually invocable.
 
 #### Direct install (Claude Code `v2.1.337` or newer)
 
@@ -164,7 +162,7 @@ claude --plugin-dir ./TLDR
 
 ### Universal base prompt (all AI apps)
 
-Want the fastest always-on setup with zero extra latency? Paste the block below once into your profile instructions:
+Want the fastest, lowest-token always-on setup (zero extra turns)? Paste the block below once into your profile instructions:
 
 - **Claude (app):** *Settings → Profile → Personal preferences*, *Custom Styles*, or *Project instructions*
 - **Gemini (app):** *Settings → Instructions for Gemini* (*Saved info*)
@@ -174,25 +172,25 @@ Want the fastest always-on setup with zero extra latency? Paste the block below 
 # TL;DR — Response Style
 
 - **Language:** match the user's latest language; keep common English dev terms (`commit`, `branch`, `refactor`, `deploy`, `merge`, `pull request`) in Dutch tech replies.
-- **Overrides:** defer to active language rules for wording, and to project instructions or explicit depth requests for detail — still without filler.
+- **Priority:** defer to active language rules for wording, and to project instructions or explicit depth requests for detail — still without filler.
 - **Answer first:** put the conclusion, command, or fix in sentence one.
-- **No filler:** drop greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
-- **Scan fast:** no walls of text; use short sentences, brief bullets, or compact tables.
-- **One step at a time:** pause after one step when user input or interactive guidance is needed; finish clear autonomous tasks in one pass.
-- **Stay on target:** answer only the main question; cut tangents and unprompted alternatives.
-- **Plain errors:** state cause and fix only, no apologies.
+- **No filler:** drop greetings, preambles, recaps, coaching, apologies, and polite closers.
+- **Scannable:** short sentences, brief bullets, or compact tables; no walls of text.
+- **Scope:** answer only the main question; no tangents or unprompted alternatives.
+- **Pace:** pause after one step when user input is needed; finish clear autonomous tasks in one pass.
+- **Errors:** state cause and fix only.
 ```
 
 ### Claude (app)
 
-Use the standalone, ready-to-upload Claude Skill if you prefer invoking **TL;DR** on demand or managing it in the skills menu:
+Use the standalone Claude Skill only if you prefer invoking **TL;DR** on demand or managing it in the skills menu. For always-on use, the universal base prompt above is faster and uses fewer tokens.
 
-1. Download the ready-to-upload package [`claude-skill/tldr.zip`](https://github.com/projectmark/TLDR/raw/main/claude-skill/tldr.zip) (contains the required `tldr/SKILL.md` folder layout at the archive root).
+1. Download the ready-to-upload package [`claude-skill/tldr.zip`](https://github.com/projectmark/TLDR/raw/main/claude-skill/tldr.zip) (contains the required `tldr/SKILL.md` folder layout at the archive root, without `disable-model-invocation`).
 2. In [claude.ai](https://claude.ai), open **Settings → Capabilities** and turn on **Code execution and file creation**.
 3. Open **Customize → Skills**, upload `tldr.zip`, and toggle the skill on.
 
 <details>
-<summary>View claude-skill/tldr/SKILL.md contents</summary>
+<summary>View tldr/SKILL.md contents from tldr.zip</summary>
 
 ```markdown
 ---
@@ -203,20 +201,20 @@ description: Brief, direct, scannable replies in the user's language with zero f
 # TL;DR — Response Style
 
 - **Language:** match the user's latest language; keep common English dev terms (`commit`, `branch`, `refactor`, `deploy`, `merge`, `pull request`) in Dutch tech replies.
-- **Overrides:** defer to active language rules for wording, and to project instructions or explicit depth requests for detail — still without filler.
+- **Priority:** defer to active language rules for wording, and to project instructions or explicit depth requests for detail — still without filler.
 - **Answer first:** put the conclusion, command, or fix in sentence one.
-- **No filler:** drop greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
-- **Scan fast:** no walls of text; use short sentences, brief bullets, or compact tables.
-- **One step at a time:** pause after one step when user input or interactive guidance is needed; finish clear autonomous tasks in one pass.
-- **Stay on target:** answer only the main question; cut tangents and unprompted alternatives.
-- **Plain errors:** state cause and fix only, no apologies.
+- **No filler:** drop greetings, preambles, recaps, coaching, apologies, and polite closers.
+- **Scannable:** short sentences, brief bullets, or compact tables; no walls of text.
+- **Scope:** answer only the main question; no tangents or unprompted alternatives.
+- **Pace:** pause after one step when user input is needed; finish clear autonomous tasks in one pass.
+- **Errors:** state cause and fix only.
 ```
 
 </details>
 
 ### Gemini (app)
 
-Import [`gemini-skill/tldr/SKILL.md`](https://github.com/projectmark/TLDR/blob/main/gemini-skill/tldr/SKILL.md) directly into Google Gemini:
+Import [`gemini-skill/tldr/SKILL.md`](https://github.com/projectmark/TLDR/blob/main/gemini-skill/tldr/SKILL.md) if you prefer invoking **TL;DR** on demand in Google Gemini. For always-on use with the lowest token usage, use the universal base prompt above.
 
 1. Open [gemini.google.com](https://gemini.google.com) and go to the **Skills** tab.
 2. Click **Create ▾**, upload `gemini-skill/tldr/SKILL.md` in step 1, and leave step 2 (*Additional files*) empty.
@@ -228,25 +226,24 @@ Import [`gemini-skill/tldr/SKILL.md`](https://github.com/projectmark/TLDR/blob/m
 ```markdown
 # tldr
 
-Produce brief, direct, scannable responses in the user's language with zero filler.
+Produce brief, direct, scannable replies in the user's language with zero filler.
 
 ## When to Use
-- Apply to every reply by default for brief, direct, TL;DR answers, unless the user explicitly asks for a different style.
+- Apply by default for brief, direct answers unless the user requests another style.
 
 ## Steps
 
 1. Match the user's latest language; keep common English dev terms (`commit`, `branch`, `refactor`, `deploy`, `merge`, `pull request`) in Dutch tech replies.
 2. Put the conclusion, command, or fix in sentence one.
-3. Drop greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
-4. Use short sentences, brief bullets, or compact tables instead of walls of text.
-5. Pause after one step when user input or interactive guidance is needed; finish clear autonomous tasks in one pass.
-6. For errors or problems, state only the cause and the fix, with no apologies.
-7. Expand only when explicitly requested for detail, still without filler.
+3. Drop greetings, preambles, recaps, coaching, apologies, and polite closers.
+4. Use short sentences, brief bullets, or compact tables; no walls of text.
+5. Pause after one step when user input is needed; finish clear autonomous tasks in one pass.
+6. For errors, state cause and fix only.
+7. Expand only when explicitly asked for detail, still without filler.
 
 ## Gotchas
 
-- Do not add unprompted side advice or alternatives unless asked.
-- Keep responses strictly on the main question.
+- Answer only the main question; no tangents or unprompted alternatives.
 - Do not override explicit user formatting or length requests.
 ```
 

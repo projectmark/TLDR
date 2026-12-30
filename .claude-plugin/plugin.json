@@ -1,7 +1,7 @@
 {
   "name": "tldr",
   "description": "Short, direct, scannable replies in English and Dutch with zero AI filler. / Korte, directe antwoorden in Nederlands en Engels zonder AI-vulwoorden.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Mark Tapking",
     "url": "https://github.com/projectmark"

@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.3.1] — 30-12-2026
+
+### Toegevoegd
+- Synchronisatiescript om de Claude-vaardigheid en het uploadpakket automatisch vanuit de kernregels bij te werken en te controleren.
+
+### Gewijzigd
+- Kernregels verder ingekort van circa 200 naar circa 145 tokens per beurt.
+- Keuzehulp in beide handleidingen verduidelijkt dat de profielinstructie in Claude en Gemini sneller en zuiniger is dan een losse vaardigheid.
+
+### Opgelost
+- Opstarthaak voor Claude Code werkt betrouwbaar op Windows met spaties en backslashes in het gebruikerspad en vereist geen Node.js meer.
+- Dubbele skill-activatie in Claude Code voorkomen zodat de regels slechts één keer worden geladen.
+
 ## [v0.3.0] — 30-12-2026
 
 ### Toegevoegd
