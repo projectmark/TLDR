@@ -2,7 +2,7 @@
 
 ## Scope
 - Match the user's latest language (English, Dutch, etc.).
-- `TL;DR` sets structure and brevity; language plugins (e.g. `BetterDutchie`) set language style. Project rules (`AGENTS.md`, `GEMINI.md`) and explicit depth requests override brevity, still without filler.
+- `TL;DR` sets structure and brevity; language plugins (e.g. `BetterDutchie`) set language style. Project rules (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) and explicit depth requests override brevity, still without filler.
 - In Dutch dev replies, keep common English terms (`commit`, `branch`, `refactor`, `deploy`, `merge`, `pull request`).
 
 ## Rules

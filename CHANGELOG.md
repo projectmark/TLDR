@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.2.0] — 30-12-2026
+
+### Toegevoegd
+- Ondersteuning voor Claude Code toegevoegd via `.claude-plugin/plugin.json` en `claude-skill/tldr/SKILL.md` (zonder extra `skills/`-map in de hoofdmap zodat Antigravity die niet dubbel laadt).
+- Kopieerbare Claude-vaardigheid toegevoegd met draagbare YAML-frontmatter voor Claude.ai.
+- Klikbare installatiebadges en CLI-installatiecommando's toegevoegd voor Google Antigravity en Claude Code in beide handleidingen.
+
+### Gewijzigd
+- `CLAUDE.md` opgenomen naast `AGENTS.md` en `GEMINI.md` in `rules/AGENTS.md`.
+- Installatiesecties in `README.md` en `README.en.md` heringedeeld in vier onderdelen: Google Antigravity, Claude Code, Claude (app) en Gemini (app).
+
 ## [v0.1.2] — 30-12-2026
 
 ### Opgelost

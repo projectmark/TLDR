@@ -2,7 +2,7 @@
   "schema": "chassis/v1",
   "projectType": "generic",
   "displayName": "TL;DR",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "blueprintVersion": "0.6.0",
   "readmeLanguages": [
     "nl",

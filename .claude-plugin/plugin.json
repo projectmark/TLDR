@@ -1,0 +1,12 @@
+{
+  "name": "tldr",
+  "description": "Short, direct, scannable answers in English and Dutch with zero AI filler. / Korte, directe en overzichtelijke antwoorden in Nederlands en Engels — zonder AI-vulwoorden.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Mark Tapking",
+    "url": "https://github.com/projectmark"
+  },
+  "repository": "https://github.com/projectmark/TLDR",
+  "license": "MIT",
+  "skills": "./claude-skill/"
+}
