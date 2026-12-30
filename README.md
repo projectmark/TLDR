@@ -20,8 +20,8 @@ Tweetalige **Antigravity-plugin** en kopieerbare **Gemini Skill** voor Nederland
   <a href="#-highlights">Highlights</a> ·
   <a href="#-overzicht">Overzicht</a> ·
   <a href="#-gebruik">Gebruik</a> ·
-  <a href="#-gebruik-als-gemini-skill">Gemini Skill</a> ·
   <a href="#-installatie">Installatie</a> ·
+  <a href="#google-gemini-vaardigheden">Gemini Skill</a> ·
   <a href="#licentie">Licentie</a>
 </p>
 
@@ -49,6 +49,7 @@ Een los slash command kost bij elk gebruik extra tokens omdat het model eerst de
 | Onderdeel | Pad | Omschrijving |
 | :--- | :--- | :--- |
 | **Kernregels** | `rules/AGENTS.md` | Altijd-actieve regels voor structuur, lengte, focus en tempo |
+| **Gemini Skill** | `gemini-skill/tldr/SKILL.md` | Importeerbare vaardigheid voor Google Gemini zonder IDE-verwijzingen |
 | **Manifest** | `plugin.json` | Antigravity-metadata en voorbeeldprompts |
 | **Installatiescripts** | `scripts/` | Installatie en synchronisatie voor Windows, macOS en Linux |
 | **Icoon** | `assets/logo.svg` | Fluent 2-icoon voor het pluginoverzicht |
@@ -70,36 +71,19 @@ Zodra **TL;DR** aan staat in Antigravity, gelden de regels voor elk antwoord. Je
 - **Voor:** *'Zeker, goede vraag! Hier is hoe je dat aanpakt. Met onderstaand commando wijzig je het laatste bericht. Let op dat je nog niet gepusht hebt. Hopelijk helpt dit!'* (`git commit --amend -m "nieuw bericht"`)
 - **Na:** `git commit --amend -m "nieuw bericht"` — nog niet gepusht? Klaar. Al wel gepusht? Voer daarna `git push --force-with-lease` uit.
 
-## ✨ Gebruik als Gemini Skill
-
-Wil je dezelfde korte stijl in je Google Gemini-profiel gebruiken? Volg deze drie stappen:
-
-1. Open [gemini.google.com](https://gemini.google.com) en log in.
-2. Ga naar **Instellingen → Instructies voor Gemini** (of maak een eigen **Gem** aan).
-3. Plak onderstaand blok, sla op en start een nieuw gesprek.
-
-```markdown
-- Match the user's language (English, Dutch, etc.).
-- Put the answer or conclusion in the first sentence.
-- Skip greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
-- Avoid walls of text; use short sentences, brief lists, or compact tables.
-- For multi-step tasks, give one step at a time and wait before continuing.
-- Stay strictly on the main question; no unprompted side advice.
-- Report problems plainly: cause and solution only.
-- Expand only when explicitly asked for detail, still without filler.
-```
-
 ## ⬇️ Installatie
+
+### Google Antigravity
 
 Voer vanuit de TL;DR-map het installatiescript voor jouw besturingssysteem uit.
 
-### Windows (PowerShell)
+#### Windows (PowerShell)
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-plugin.ps1
 ```
 
-### macOS en Linux
+#### macOS en Linux
 
 ```bash
 chmod +x ./scripts/install-plugin.sh && ./scripts/install-plugin.sh
@@ -107,11 +91,35 @@ chmod +x ./scripts/install-plugin.sh && ./scripts/install-plugin.sh
 
 Voer hetzelfde commando opnieuw uit om de plugin bij te werken. Beheer **TL;DR** via **Customizations → Plugins** in Antigravity. Zie je de plugin nog niet staan? Vernieuw het overzicht of herstart de app.
 
-### Aanbevolen voor Nederlands: BetterDutchie
+#### Aanbevolen voor Nederlands: BetterDutchie
 
 **TL;DR** bepaalt uitsluitend *structuur, lengte en tempo*. Voor natuurlijk Nederlands zonder onnodige anglicismen of passieve zinnen installeer je [BetterDutchie](https://github.com/projectmark/BetterDutchie) ernaast. Beide plugins werken zonder conflicten naast elkaar: `BetterDutchie` regelt de Nederlandse taalstijl, `TL;DR` houdt elk antwoord kort en scherp.
 
 **Vereisten:** Google Antigravity en PowerShell (Windows) of Bash (macOS/Linux).
+
+### Google Gemini (Vaardigheden)
+
+Gebruik de losse, importeerbare versie [gemini-skill/tldr/SKILL.md](gemini-skill/tldr/SKILL.md) rechtstreeks in Google Gemini:
+
+1. Open [gemini.google.com](https://gemini.google.com) en ga naar het tabblad **Vaardigheden**.
+2. Klik op **Maken ▾** en upload `gemini-skill/tldr/SKILL.md` (of plak onderstaand blok in een nieuwe vaardigheid).
+3. Sla de vaardigheid op. Gebruik haar automatisch of roep haar op met `/` of `@`.
+
+```markdown
+---
+name: tldr
+description: Short, direct, scannable replies in the user's language without filler, preambles, or tangents. Use when the user asks for brief, direct, or TL;DR answers.
+---
+
+- Match the user's language (English, Dutch, etc.).
+- Put the answer or conclusion in sentence one.
+- Skip greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
+- No walls of text; use short sentences, brief bullets, or compact tables.
+- For multi-step tasks, pause after one step when input or guidance is needed; complete straightforward requests without unnecessary stops.
+- Stay strictly on the main question; no unprompted side advice.
+- Report problems plainly: cause and solution only.
+- Expand only when explicitly asked for detail, still without filler.
+```
 
 ## 💭 Feedback en bijdragen
 
