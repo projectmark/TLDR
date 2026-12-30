@@ -23,7 +23,6 @@ if ([string]::IsNullOrWhiteSpace($manifest.name)) {
 $includeItems = @(
     'plugin.json',
     'README.md',
-    'README.en.md',
     'LICENSE',
     'assets',
     'rules'

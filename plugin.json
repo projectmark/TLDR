@@ -1,9 +1,13 @@
 {
   "name": "tldr",
   "displayName": "TL;DR",
-  "description": "Korte, directe en overzichtelijke antwoorden in Nederlands en Engels — zonder AI-vulwoorden, aanloopzinnen of lappen tekst. / Short, direct, scannable answers in English and Dutch with zero AI filler.",
-  "version": "0.2.0",
-  "author": "Mark Tapking",
+  "description": "Short, direct, scannable replies in English and Dutch with zero AI filler. / Korte, directe antwoorden in Nederlands en Engels zonder AI-vulwoorden.",
+  "version": "0.3.0",
+  "author": {
+    "name": "Mark Tapking",
+    "url": "https://github.com/projectmark"
+  },
+  "homepage": "https://github.com/projectmark/TLDR#readme",
   "repository": "https://github.com/projectmark/TLDR",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

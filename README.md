@@ -4,13 +4,13 @@
 
 # TL;DR
 
-<p>Nederlands · <a href="README.en.md">English</a></p>
+<p>Nederlands · <a href="https://github.com/projectmark/TLDR/blob/main/README.en.md">English</a></p>
 
 **Korte, directe en overzichtelijke antwoorden — zonder AI-vulwoorden of lappen tekst.**  
-Tweetalige plugin voor **Google Antigravity** en **Claude Code**, plus kopieerbare **Skill** voor **Claude** en **Gemini**.
+Losse plugins voor **Google Antigravity** en **Claude Code**, plus één universele instructie en kant-en-klare **Skills** voor **Claude** en **Gemini**.
 
 <p>
-  <img src="https://img.shields.io/badge/versie-0.2.0-0F6CBD?style=flat-square" alt="Versie 0.2.0" />
+  <img src="https://img.shields.io/badge/versie-0.3.0-0F6CBD?style=flat-square" alt="Versie 0.3.0" />
   <img src="https://img.shields.io/badge/Plugins-Antigravity_%7C_Claude_Code-0F6CBD?style=flat-square" alt="Plugins voor Antigravity en Claude Code" />
   <img src="https://img.shields.io/badge/Talen-NL_%7C_EN-0078D4?style=flat-square" alt="Talen Nederlands en Engels" />
   <img src="https://img.shields.io/badge/Licentie-MIT-2EA44F?style=flat-square" alt="Licentie MIT" />
@@ -19,15 +19,17 @@ Tweetalige plugin voor **Google Antigravity** en **Claude Code**, plus kopieerba
 <p>
   <a href="#google-antigravity"><img src="https://img.shields.io/badge/Installeer-Google_Antigravity-0F6CBD?style=for-the-badge" alt="Installeer voor Google Antigravity" /></a>
   <a href="#claude-code"><img src="https://img.shields.io/badge/Installeer-Claude_Code-D97757?style=for-the-badge" alt="Installeer voor Claude Code" /></a>
-  <a href="#claude-app"><img src="https://img.shields.io/badge/Kopieer-Claude_Skill-C96442?style=for-the-badge" alt="Kopieer Claude Skill" /></a>
-  <a href="#gemini-app"><img src="https://img.shields.io/badge/Kopieer-Gemini_Skill-4285F4?style=for-the-badge" alt="Kopieer Gemini Skill" /></a>
+  <a href="#universele-basisinstructie-alle-ai-apps"><img src="https://img.shields.io/badge/Kopieer-Basisinstructie-5C2D91?style=for-the-badge" alt="Kopieer universele basisinstructie" /></a>
+  <a href="#claude-app"><img src="https://img.shields.io/badge/Download-Claude_Skill-C96442?style=for-the-badge" alt="Download Claude Skill" /></a>
+  <a href="#gemini-app"><img src="https://img.shields.io/badge/Download-Gemini_Skill-4285F4?style=for-the-badge" alt="Download Gemini Skill" /></a>
 </p>
 
 <p>
-  <a href="#-highlights">Highlights</a> ·
+  <a href="#-kenmerken">Kenmerken</a> ·
   <a href="#-overzicht">Overzicht</a> ·
   <a href="#-gebruik">Gebruik</a> ·
   <a href="#-installatie">Installatie</a> ·
+  <a href="#universele-basisinstructie-alle-ai-apps">Basisinstructie</a> ·
   <a href="#claude-app">Claude Skill</a> ·
   <a href="#gemini-app">Gemini Skill</a> ·
   <a href="#licentie">Licentie</a>
@@ -42,38 +44,40 @@ Tweetalige plugin voor **Google Antigravity** en **Claude Code**, plus kopieerba
 > [!IMPORTANT]
 > **Disclaimer AI-ontwikkeling:** TL;DR komt hoofdzakelijk tot stand met AI (**Antigravity**). Door AI gegenereerde code of tekst kan onvoorziene fouten, logicafouten of beveiligingsrisico's bevatten. Test alle functies eerst in een veilige omgeving voordat je ze in productie gebruikt. De ontwikkelaar aanvaardt geen aansprakelijkheid voor systeeminstabiliteit of gegevensverlies door gebruik van deze software.
 
-## 🌟 Highlights
+## 🌟 Kenmerken
 
 - **Conclusie eerst:** het antwoord, commando of de oplossing staat altijd op regel één
-- **Altijd actief in Antigravity:** werkt via `rules/AGENTS.md` (circa 190 tokens) zonder extra tool-aanroepen of slash commands
-- **Klaar voor Claude Code:** native plugin via `.claude-plugin/plugin.json` met losse `claude-skill/tldr/SKILL.md`
-- **Antwoordt in jouw taal:** schrijf je Engels of Nederlands, dan antwoordt de AI direct in diezelfde taal
-- **Eén stap tegelijk:** houdt bij taken met meerdere stappen focus op de hoofdvraag zonder zijsporen
-- **Kopieerbare Skill voor Claude en Gemini:** losse tekstvarianten voor [claude.ai](https://claude.ai) en [gemini.google.com](https://gemini.google.com)
+- **Altijd actief zonder extra beurten:** `rules/AGENTS.md` in Antigravity (~200 tokens) en een losse `SessionStart`-hook in Claude Code
+- **Twee gescheiden plugins:** Antigravity en Claude Code laden elk uitsluitend hun eigen bestanden zonder dubbele regels
+- **Eén universele basisinstructie:** kopieer één kort tekstblok voor profielinstellingen in Claude, Gemini en andere AI-apps
+- **Kant-en-klare Skills:** directe download van [`tldr.zip`](https://github.com/projectmark/TLDR/raw/main/claude-skill/tldr.zip) voor Claude en [`SKILL.md`](https://github.com/projectmark/TLDR/blob/main/gemini-skill/tldr/SKILL.md) voor Gemini
+- **Antwoordt in jouw taal:** schrijf je Engels of Nederlands, dan volgt het antwoord direct in diezelfde taal
 
 ## ℹ️ Overzicht
 
-In Antigravity kost een los slash command bij elk gebruik extra tokens omdat het model eerst de skill moet openen. **TL;DR** staat daar daarom standaard aan via één compact regelbestand (`rules/AGENTS.md`). Voor Claude Code en de apps van Claude en Gemini zijn losse, compacte `SKILL.md`-bestanden meegeleverd.
+In Antigravity en Claude Code kost een losse on-demand skill een extra tool-aanroep per gesprek. **TL;DR** draait daar daarom altijd actief met nul extra beurten. Voor Claude, Gemini en andere AI-apps kies je tussen één altijd-actieve profielinstructie of een losse skill voor gebruik op aanvraag.
 
 | Onderdeel | Pad | Omschrijving |
 | :--- | :--- | :--- |
-| **Kernregels (Antigravity)** | `rules/AGENTS.md` | Altijd-actieve regels voor structuur, lengte, focus en tempo |
+| **Kernregels (Antigravity)** | `rules/AGENTS.md` | Altijd-actieve regels voor structuur, lengte en tempo (~200 tokens) |
 | **Antigravity-manifest** | `plugin.json` | Antigravity-metadata en voorbeeldprompts |
-| **Claude Code-manifest** | `.claude-plugin/plugin.json` | Pluginmanifest dat verwijst naar `./claude-skill/` |
-| **Claude Skill** | `claude-skill/tldr/SKILL.md` | Vaardigheid voor Claude Code en kopieerbare upload voor Claude |
-| **Gemini Skill** | `gemini-skill/tldr/SKILL.md` | Importeerbare vaardigheid voor Google Gemini zonder YAML-frontmatter |
-| **Installatiescripts** | `scripts/` | Lokale installatie voor Antigravity op Windows, macOS en Linux |
+| **Claude Code-manifest** | [`.claude-plugin/plugin.json`](https://github.com/projectmark/TLDR/blob/main/.claude-plugin/plugin.json) | Los pluginmanifest dat verwijst naar `claude-skill/` en `claude-hooks/` |
+| **Claude Code-marketplace** | [`.claude-plugin/marketplace.json`](https://github.com/projectmark/TLDR/blob/main/.claude-plugin/marketplace.json) | Enkele-plugin marketplace voor Claude Code ouder dan `v2.1.337` |
+| **Claude Code-hook** | [`claude-hooks/`](https://github.com/projectmark/TLDR/tree/main/claude-hooks) | `SessionStart`-hook die de kernregels direct bij sessiestart injecteert |
+| **Claude Skill + zip** | [`claude-skill/tldr.zip`](https://github.com/projectmark/TLDR/raw/main/claude-skill/tldr.zip) | Kant-en-klaar uploadpakket met `tldr/SKILL.md` in de ziproot |
+| **Gemini Skill** | [`gemini-skill/tldr/SKILL.md`](https://github.com/projectmark/TLDR/blob/main/gemini-skill/tldr/SKILL.md) | Importeerbare vaardigheid voor Google Gemini zonder YAML-frontmatter |
+| **Installatiescripts** | [`scripts/`](https://github.com/projectmark/TLDR/tree/main/scripts) | Lokale installatie voor Antigravity op Windows, macOS en Linux |
 | **Icoon** | `assets/logo.svg` | Fluent 2-icoon voor het pluginoverzicht |
 | **Licentie** | `LICENSE` | MIT-licentie met bronvermelding naar `ayghri/i-have-adhd` |
 
 ### ✍️ Auteurs
 
-- [Mark Tapking](https://github.com/projectmark) — TL;DR plugin, tweetalige opzet en documentatie
+- [Mark Tapking](https://github.com/projectmark) — TL;DR plugins, skills, tweetalige opzet en documentatie
 - [Ayoub Ghriss](https://github.com/ayghri) — inspiratie via [`i-have-adhd`](https://github.com/ayghri/i-have-adhd) (MIT)
 
 ## 🚀 Gebruik
 
-Zodra **TL;DR** aan staat in Antigravity, gelden de regels voor elk antwoord. Je hebt geen commando's nodig. Vraag je expliciet om diepgang (zoals *'leg uitgebreid uit'*), dan krijg je meer detail — nog steeds zonder opvulling.
+Zodra **TL;DR** aan staat in Antigravity of Claude Code, gelden de regels voor elk antwoord. Vraag je expliciet om diepgang (zoals *'leg kort uit waarom'*), dan krijg je meer detail — nog steeds zonder opvulling.
 
 ### Voor / Na
 
@@ -86,13 +90,19 @@ Zodra **TL;DR** aan staat in Antigravity, gelden de regels voor elk antwoord. Je
 
 ### Google Antigravity
 
-Installeer de plugin rechtstreeks via de `agy` CLI:
+Installeer de plugin rechtstreeks vanuit je terminal via de `agy` CLI:
 
 ```bash
 agy plugin install https://github.com/projectmark/TLDR
 ```
 
-Binnen een actieve sessie kun je ook `/plugin install https://github.com/projectmark/TLDR` gebruiken.
+Lokaal vanuit een gekloonde map gebruik je:
+
+```bash
+agy plugin install .
+```
+
+> **Let op:** `/plugin install https://github.com/projectmark/TLDR` werkt alleen binnen een interactieve `agy` CLI-sessie en niet in de Desktop App-chat.
 
 <details>
 <summary>Lokaal installeren met script</summary>
@@ -117,78 +127,130 @@ Voer hetzelfde commando opnieuw uit om de plugin bij te werken. Beheer **TL;DR**
 
 #### Aanbevolen voor Nederlands: BetterDutchie
 
-**TL;DR** bepaalt uitsluitend *structuur, lengte en tempo*. Voor natuurlijk Nederlands zonder onnodige anglicismen of passieve zinnen installeer je [BetterDutchie](https://github.com/projectmark/BetterDutchie) ernaast. Beide plugins werken zonder conflicten naast elkaar: `BetterDutchie` regelt de Nederlandse taalstijl, `TL;DR` houdt elk antwoord kort en scherp.
+**TL;DR** bepaalt uitsluitend *structuur, lengte en tempo*. Voor natuurlijk Nederlands zonder onnodige anglicismen of passieve zinnen installeer je [BetterDutchie](https://github.com/projectmark/BetterDutchie) ernaast. Beide plugins werken zonder conflicten naast elkaar: `BetterDutchie` regelt de Nederlandse taalstijl en `TL;DR` houdt elk antwoord kort.
 
 ### Claude Code
 
-Installeer de plugin binnen een actieve Claude Code-sessie (v2.1.337 of nieuwer):
+**TL;DR** is voor Claude Code opgezet als een volledig losse plugin (met eigen manifest, `claude-skill/` en `claude-hooks/`). De `SessionStart`-hook injecteert de regels direct bij het starten, hervatten, wissen of comprimeren van een sessie — zonder extra tool-aanroep. De skill blijft daarnaast oproepbaar via `/tldr:tldr`.
+
+**Vereiste:** `node` (Node.js) in je `PATH` voor de opstarthaak.
+
+#### Direct installeren (Claude Code `v2.1.337` of nieuwer)
+
+Binnen een actieve Claude Code-sessie:
 
 ```text
 /plugin install projectmark/TLDR
 ```
 
-Wil je eerst lokaal testen vanuit een gekloonde map? Start dan met `claude --plugin-dir ./TLDR`. Claude Code laadt `claude-skill/tldr/SKILL.md` automatisch en maakt haar ook oproepbaar via `/tldr:tldr`.
+Of rechtstreeks vanuit je terminal:
+
+```bash
+claude plugin install projectmark/TLDR
+```
+
+#### Oudere versies (via marketplace)
+
+```text
+/plugin marketplace add projectmark/TLDR
+/plugin install tldr@projectmark-tldr
+```
+
+#### Lokaal testen
+
+```bash
+claude --plugin-dir ./TLDR
+```
+
+### Universele basisinstructie (alle AI-apps)
+
+Wil je de snelste en altijd-actieve variant zonder extra vertraging? Plak onderstaand blok één keer in je profielinstellingen:
+
+- **Claude (app):** *Settings → Profile → Personal preferences*, *Custom Styles* of *Project instructions*
+- **Gemini (app):** *Instellingen → Instructies voor Gemini* (*Saved info*)
+- **Overige AI-apps (zoals ChatGPT):** *Custom Instructions* of systeemprompt
+
+```markdown
+# TL;DR — Response Style
+
+- **Language:** match the user's latest language; keep common English dev terms (`commit`, `branch`, `refactor`, `deploy`, `merge`, `pull request`) in Dutch tech replies.
+- **Overrides:** defer to active language rules for wording, and to project instructions or explicit depth requests for detail — still without filler.
+- **Answer first:** put the conclusion, command, or fix in sentence one.
+- **No filler:** drop greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
+- **Scan fast:** no walls of text; use short sentences, brief bullets, or compact tables.
+- **One step at a time:** pause after one step when user input or interactive guidance is needed; finish clear autonomous tasks in one pass.
+- **Stay on target:** answer only the main question; cut tangents and unprompted alternatives.
+- **Plain errors:** state cause and fix only, no apologies.
+```
 
 ### Claude (app)
 
-Gebruik de kopieerbare versie [claude-skill/tldr/SKILL.md](claude-skill/tldr/SKILL.md) in Claude op web of desktop:
+Gebruik de losse, kant-en-klare Claude Skill als je **TL;DR** alleen op aanvraag of via het skills-menu wilt inzetten:
 
-1. Open [claude.ai](https://claude.ai) en plak onderstaand blok als persoonlijke voorkeur, stijl of projectinstructie.
-2. Wil je haar als losse skill uploaden? Zip de map `claude-skill/tldr/` als `tldr.zip` en upload die via **Customize → Skills**.
+1. Download het kant-en-klare pakket [`claude-skill/tldr.zip`](https://github.com/projectmark/TLDR/raw/main/claude-skill/tldr.zip) (bevat de verplichte mapstructuur `tldr/SKILL.md` in de root).
+2. Zet in [claude.ai](https://claude.ai) via **Settings → Capabilities** de optie **Code execution and file creation** aan.
+3. Ga naar **Customize → Skills**, upload `tldr.zip` en schakel de skill in.
+
+<details>
+<summary>Inhoud van claude-skill/tldr/SKILL.md bekijken</summary>
 
 ```markdown
 ---
 name: tldr
-description: Produce brief, direct, scannable responses in the user's language (English, Dutch, etc.) with zero filler, preamble, or tangents. Use by default for every response unless the user asks for a different style or overrides it in project instructions.
+description: Brief, direct, scannable replies in the user's language with zero filler. Apply by default unless overridden.
 ---
 
 # TL;DR — Response Style
 
-## Scope
-- Match the user's latest language (English, Dutch, etc.).
-- Project instructions (`CLAUDE.md`, `AGENTS.md`) and explicit depth requests override brevity, still without filler.
-- In Dutch dev replies, keep common English terms (`commit`, `branch`, `refactor`, `deploy`, `merge`, `pull request`).
-
-## Rules
+- **Language:** match the user's latest language; keep common English dev terms (`commit`, `branch`, `refactor`, `deploy`, `merge`, `pull request`) in Dutch tech replies.
+- **Overrides:** defer to active language rules for wording, and to project instructions or explicit depth requests for detail — still without filler.
 - **Answer first:** put the conclusion, command, or fix in sentence one.
-- **No filler:** drop greetings, preambles, recaps, coaching, polite closers, and meta-explanations.
+- **No filler:** drop greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
 - **Scan fast:** no walls of text; use short sentences, brief bullets, or compact tables.
-- **One step at a time:** pause after one step for interactive guidance or needed user input; finish clear autonomous tasks without unnecessary stops.
-- **Stay on target:** answer only the main question; cut tangents.
+- **One step at a time:** pause after one step when user input or interactive guidance is needed; finish clear autonomous tasks in one pass.
+- **Stay on target:** answer only the main question; cut tangents and unprompted alternatives.
 - **Plain errors:** state cause and fix only, no apologies.
 ```
 
+</details>
+
 ### Gemini (app)
 
-Gebruik de losse, importeerbare versie [gemini-skill/tldr/SKILL.md](gemini-skill/tldr/SKILL.md) rechtstreeks in Google Gemini:
+Gebruik de losse, importeerbare versie [`gemini-skill/tldr/SKILL.md`](https://github.com/projectmark/TLDR/blob/main/gemini-skill/tldr/SKILL.md) rechtstreeks in Google Gemini:
 
 1. Open [gemini.google.com](https://gemini.google.com) en ga naar het tabblad **Vaardigheden**.
-2. Klik op **Maken ▾**, upload `gemini-skill/tldr/SKILL.md` in stap 1 en laat stap 2 (*Aanvullende bestanden*) leeg (of plak onderstaand blok in een nieuwe vaardigheid).
-3. Sla de vaardigheid op. Gebruik haar automatisch of roep haar op met `/` of `@`.
+2. Klik op **Maken ▾**, upload `gemini-skill/tldr/SKILL.md` in stap 1 en laat stap 2 (*Aanvullende bestanden*) leeg.
+3. Sla de vaardigheid op. Gebruik die automatisch of roep die op met `/` of `@`.
+
+<details>
+<summary>Inhoud van gemini-skill/tldr/SKILL.md kopiëren</summary>
 
 ```markdown
 # tldr
 
-Produce brief, direct, scannable responses in the user's language with no filler or preamble.
+Produce brief, direct, scannable responses in the user's language with zero filler.
 
 ## When to Use
-- Always use unless specified not to.
+- Apply to every reply by default for brief, direct, TL;DR answers, unless the user explicitly asks for a different style.
 
 ## Steps
 
-1. Match the user's language (English, Dutch, etc.).
-2. Put the answer or conclusion in the first sentence.
-3. Omit greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
-4. Format with short sentences, brief bullet lists, or compact tables instead of walls of text.
-5. For multi-step tasks, pause after one step when input or guidance is required; finish straightforward requests in one pass.
-6. For problems, state only the cause and the solution.
-7. Expand only when explicitly requested, still without filler.
+1. Match the user's latest language; keep common English dev terms (`commit`, `branch`, `refactor`, `deploy`, `merge`, `pull request`) in Dutch tech replies.
+2. Put the conclusion, command, or fix in sentence one.
+3. Drop greetings, preambles, recaps, coaching, polite closers, and meta-commentary.
+4. Use short sentences, brief bullets, or compact tables instead of walls of text.
+5. Pause after one step when user input or interactive guidance is needed; finish clear autonomous tasks in one pass.
+6. For errors or problems, state only the cause and the fix, with no apologies.
+7. Expand only when explicitly requested for detail, still without filler.
 
 ## Gotchas
 
 - Do not add unprompted side advice or alternatives unless asked.
 - Keep responses strictly on the main question.
+- Do not override explicit user formatting or length requests.
 ```
+
+</details>
 
 ## 💭 Feedback en bijdragen
 

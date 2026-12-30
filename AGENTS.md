@@ -1,18 +1,20 @@
-# TL;DR — Maintainer Context (`v0.2.0`)
+# TL;DR — Maintainer Context (`v0.3.0`)
 
-> Lees eerst dit bestand. De eigenlijke pluginregels staan in `rules/AGENTS.md` en blijven compact (~190 tokens).
+> Lees eerst dit bestand. De eigenlijke pluginregels staan in `rules/AGENTS.md` en blijven compact (~200 tokens).
 
 ## Doel & Structuur
-Bronrepo van **TL;DR** (`v0.2.0`) voor korte, directe antwoorden in Nederlands en Engels op Google Antigravity, Claude Code, Claude en Gemini.
-- `plugin.json` — Antigravity-manifest en versiebron (`name: tldr`, `version: 0.2.0`, `logo: assets/logo.svg`).
-- `.claude-plugin/plugin.json` — Claude Code-manifest met `"skills": "./claude-skill/"` (bewust geen `skills/` in de hoofdmap zodat Antigravity die niet dubbel laadt).
-- `rules/AGENTS.md` — Altijd-actieve, token-efficiënte kernregels voor Antigravity (NL/EN, conflictvrij met BetterDutchie).
-- `claude-skill/tldr/SKILL.md` — Claude Code-vaardigheid en kopieerbare Claude-vaardigheid met draagbare YAML-frontmatter (`name` en `description`).
-- `gemini-skill/tldr/SKILL.md` — Losse, importeerbare Google Gemini Skill (zonder YAML-frontmatter, zonder BetterDutchie- of IDE-verwijzingen).
-- `scripts/install-plugin.ps1` en `scripts/install-plugin.sh` — Installatie naar `~/.gemini/config/plugins/tldr` (sluit repo-bestanden zoals `.chassis.json`, `.claude-plugin/`, `AGENTS.md`, `CHANGELOG.md`, `claude-skill/`, `gemini-skill/` en `scripts/` uit via allowlist `INCLUDE_ITEMS`).
-- `README.md` en `README.en.md` — Documentatie in Chassis-indeling met klikbare installatiebadges en kopieerbare Claude- en Gemini-vaardigheden.
+Bronrepo van **TL;DR** (`v0.3.0`) voor korte, directe antwoorden in Nederlands en Engels op Google Antigravity, Claude Code, Claude, Gemini en andere AI-apps.
+- `plugin.json` — Antigravity-manifest en versiebron (`name: tldr`, `version: 0.3.0`, `logo: assets/logo.svg`).
+- `.claude-plugin/plugin.json` — Los Claude Code-manifest met `"skills": "./claude-skill/"` en `"hooks": "./claude-hooks/hooks.json"` (bewust geen `skills/` of `hooks.json` in de hoofdmap zodat Antigravity die niet laadt).
+- `.claude-plugin/marketplace.json` — Enkele-plugin marketplace voor Claude Code ouder dan `v2.1.337`.
+- `rules/AGENTS.md` — Altijd-actieve, compacte kernregels voor Antigravity (~200 tokens, conflictvrij met BetterDutchie).
+- `claude-hooks/hooks.json` en `claude-hooks/session-start.mjs` — `SessionStart`-hook die `claude-skill/tldr/SKILL.md` zonder YAML-frontmatter bij elke Claude Code-sessie injecteert (nul extra tool-aanroepen).
+- `claude-skill/tldr/SKILL.md` en `claude-skill/tldr.zip` — Vaardigheid voor Claude Code en kant-en-klaar uploadpakket voor Claude.ai (POSIX-pad `tldr/SKILL.md` in de ziproot).
+- `gemini-skill/tldr/SKILL.md` — Losse, importeerbare Google Gemini Skill (zonder YAML-frontmatter).
+- `scripts/install-plugin.ps1` en `scripts/install-plugin.sh` — Lokale installatie voor Antigravity naar `~/.gemini/config/plugins/tldr` via allowlist `INCLUDE_ITEMS` (inclusief opruimen van verborgen mappen in Bash).
+- `README.md` en `README.en.md` — Documentatie in Chassis-indeling met klikbare installatiebadges, één universeel kopieerblok en losse skill-instructies.
 
 ## Actieve Chassis-regels
-- **SemVer & Changelog:** houd `MAJOR.MINOR.PATCH` synchroon in `plugin.json`, `.claude-plugin/plugin.json`, `.chassis.json`, `CHANGELOG.md`, `AGENTS.md` en de `README.md`-badge (`README.en.md` mee bijwerken). Gebruik `/chassis-update-changelog` voor updates en bumps (`patch`/`minor`/`major`).
+- **SemVer & Changelog:** houd `MAJOR.MINOR.PATCH` synchroon in `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.chassis.json`, `CHANGELOG.md`, `AGENTS.md` en de `README.md`-badge (`README.en.md` mee bijwerken). Gebruik `/chassis-update-changelog` voor updates en bumps (`patch`/`minor`/`major`).
 - **Git-workflow (auto-commit):** commit na elke afgeronde prompt met wijzigingen lokaal met een Conventional Commit (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`). Commit nooit geheimen (`.env`, keys, certs) of build-mappen. Push **nooit** automatisch naar `origin`.
 - **README-structuur:** houd `README.md` en `README.en.md` bij via `/chassis-update-readme` met gecentreerde kop, dynamische badges en verplichte `> [!IMPORTANT]` AI-disclaimer. Gebruik voor NL de BetterDutchie-skill `dutch-style-guide` indien beschikbaar.

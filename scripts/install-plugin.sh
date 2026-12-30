@@ -15,7 +15,6 @@ fi
 INCLUDE_ITEMS=(
   "plugin.json"
   "README.md"
-  "README.en.md"
   "LICENSE"
   "assets"
   "rules"
@@ -35,10 +34,14 @@ for item in "${INCLUDE_ITEMS[@]}"; do
   cp -R "${src}" "${dst}"
 done
 
-# Verwijder oude top-level onderdelen die niet meer in INCLUDE_ITEMS staan (zoals scripts/)
+# Verwijder oude top-level onderdelen (inclusief verborgen mappen) die niet meer in INCLUDE_ITEMS staan
+shopt -s dotglob nullglob
 for existing in "${DEST_DIR}"/*; do
   [[ -e "${existing}" ]] || continue
   base="$(basename "${existing}")"
+  if [[ "${base}" == "." || "${base}" == ".." ]]; then
+    continue
+  fi
   keep=false
   for item in "${INCLUDE_ITEMS[@]}"; do
     if [[ "${base}" == "${item}" ]]; then
@@ -50,7 +53,16 @@ for existing in "${DEST_DIR}"/*; do
     rm -rf "${existing}"
   fi
 done
+shopt -u dotglob nullglob
 
-echo "Antigravity-plugin TL;DR geïnstalleerd in:"
+DISPLAY_NAME="$(sed -n 's/.*"displayName"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "${MANIFEST_PATH}" | head -n 1)"
+VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "${MANIFEST_PATH}" | head -n 1)"
+DISPLAY_NAME="${DISPLAY_NAME:-TL;DR}"
+
+if [[ -n "${VERSION}" ]]; then
+  echo "Antigravity-plugin '${DISPLAY_NAME}' (${VERSION}) geïnstalleerd in:"
+else
+  echo "Antigravity-plugin '${DISPLAY_NAME}' geïnstalleerd in:"
+fi
 echo "  ${DEST_DIR}"
 echo "Tip: open Customizations/Plugins in Antigravity of herstart de app als de plugin nog niet zichtbaar is."

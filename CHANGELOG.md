@@ -1,5 +1,24 @@
 # Changelog
 
+## [v0.3.0] — 30-12-2026
+
+### Toegevoegd
+- Losse opstarthaak voor Claude Code zodat **TL;DR** bij elke sessie automatisch actief is zonder extra tool-aanroep.
+- Eigen marketplace-bestand voor Claude Code-versies ouder dan `v2.1.337`.
+- Kant-en-klaar zipbestand van de Claude Skill (`claude-skill/tldr.zip`) voor directe upload via *Customize → Skills*.
+- Eén universele basisinstructie zonder YAML-frontmatter of IDE-verwijzingen voor profielinstellingen in Claude, Gemini en andere AI-apps.
+
+### Gewijzigd
+- Kernregels voor Antigravity, Claude en Gemini gestroomlijnd en gelijkgetrokken (circa 200 tokens in Antigravity).
+- Antigravity- en Claude Code-manifesten gelijkgetrokken met hetzelfde auteursobject, startpagina en tweetalige omschrijving.
+- Installatie-instructies in beide handleidingen verduidelijkt met het verschil tussen terminalcommando's en sessiecommando's, plus de vereisten voor skill-upload in Claude.
+- Licentietekst verbreed van alleen Antigravity naar alle plugins, skills en documentatie.
+
+### Opgelost
+- Engelse termen voor Nederlandse ontwikkelantwoorden toegevoegd aan de Gemini Skill en dubbele regel onder *Gotchas* verwijderd.
+- Gebroken relatieve links voorkomen na script-installatie door volledige GitHub-links te gebruiken voor repo-specifieke mappen en de Engelse handleiding buiten de lokale installatie te laten.
+- Bash-installatiescript ruimt bij herinstallatie nu ook verborgen mappen op en toont dezelfde statusmelding met versienummer als op Windows.
+
 ## [v0.2.0] — 30-12-2026
 
 ### Toegevoegd
