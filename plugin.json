@@ -2,7 +2,7 @@
   "name": "tldr",
   "displayName": "TL;DR",
   "description": "Korte, directe en overzichtelijke antwoorden in Nederlands en Engels — zonder AI-vulwoorden, aanloopzinnen of lappen tekst. / Short, direct, scannable answers in English and Dutch with zero AI filler.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "Mark Tapking",
   "repository": "https://github.com/projectmark/TLDR",
   "logo": "assets/logo.svg",

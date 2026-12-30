@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.1.2] — 30-12-2026
+
+### Opgelost
+- Opmaak van de Google Gemini-vaardigheid aangepast naar de structuur zonder YAML-frontmatter die de importfunctie van Gemini accepteert.
+- Uploadstappen in beide handleidingen verduidelijkt zodat stap 2 (*Aanvullende bestanden*) leeg blijft.
+
 ## [v0.1.1] — 30-12-2026
 
 ### Toegevoegd

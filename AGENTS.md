@@ -1,10 +1,10 @@
-# TL;DR — Maintainer Context (`v0.1.1`)
+# TL;DR — Maintainer Context (`v0.1.2`)
 
 > Lees eerst dit bestand. De eigenlijke pluginregels staan in `rules/AGENTS.md` en blijven compact (~190 tokens).
 
 ## Doel & Structuur
-Bronrepo van de tweetalige Google Antigravity-plugin **TL;DR** (`v0.1.1`) voor korte, directe antwoorden in Nederlands en Engels.
-- `plugin.json` — Manifest en versiebron (`name: tldr`, `version: 0.1.1`, `logo: assets/logo.svg`).
+Bronrepo van de tweetalige Google Antigravity-plugin **TL;DR** (`v0.1.2`) voor korte, directe antwoorden in Nederlands en Engels.
+- `plugin.json` — Manifest en versiebron (`name: tldr`, `version: 0.1.2`, `logo: assets/logo.svg`).
 - `rules/AGENTS.md` — Altijd-actieve, token-efficiënte kernregels (NL/EN, conflictvrij met BetterDutchie).
 - `gemini-skill/tldr/SKILL.md` — Losse, importeerbare Google Gemini Skill (buiten Antigravity-plugin, zonder BetterDutchie- of IDE-verwijzingen).
 - `scripts/install-plugin.ps1` en `scripts/install-plugin.sh` — Installatie naar `~/.gemini/config/plugins/tldr` (sluit repo-bestanden zoals `.chassis.json`, `AGENTS.md`, `CHANGELOG.md`, `gemini-skill/` en `scripts/` uit).
