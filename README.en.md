@@ -37,7 +37,7 @@ Bilingual **Antigravity plugin** and copyable **Gemini Skill** for English and D
 ## 🌟 Highlights
 
 - **Answer first:** the conclusion, command, or fix goes on line one
-- **Always on, low token cost:** runs via `rules/AGENTS.md` (~180 tokens) with no extra tool calls or slash commands
+- **Always on, low token cost:** runs via `rules/AGENTS.md` (~190 tokens) with no extra tool calls or slash commands
 - **Automatic language match:** English works standalone, Dutch pairs cleanly with BetterDutchie
 - **One step at a time:** keeps multi-step work focused without unprompted tangents
 - **Standalone Gemini Skill:** includes a copy-paste prompt with zero IDE or code references

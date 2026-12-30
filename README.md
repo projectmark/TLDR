@@ -37,7 +37,7 @@ Tweetalige **Antigravity-plugin** en kopieerbare **Gemini Skill** voor Nederland
 ## 🌟 Highlights
 
 - **Conclusie eerst:** het antwoord, commando of de oplossing staat altijd op regel één
-- **Altijd actief, laag tokengebruik:** werkt via `rules/AGENTS.md` (circa 180 tokens) zonder extra tool-aanroepen of slash commands
+- **Altijd actief, laag tokengebruik:** werkt via `rules/AGENTS.md` (circa 190 tokens) zonder extra tool-aanroepen of slash commands
 - **Antwoordt in jouw taal:** schrijf je Engels of Nederlands, dan antwoordt de AI direct in diezelfde taal
 - **Eén stap tegelijk:** houdt bij taken met meerdere stappen focus op de hoofdvraag zonder zijsporen
 - **Ook voor Google Gemini:** bevat een kopieerbare tekstvariant zonder IDE- of codeverwijzingen

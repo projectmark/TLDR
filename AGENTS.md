@@ -1,6 +1,6 @@
 # TL;DR — Maintainer Context (`v0.1.0`)
 
-> Lees eerst dit bestand. De eigenlijke pluginregels staan in `rules/AGENTS.md` en blijven compact (~180 tokens).
+> Lees eerst dit bestand. De eigenlijke pluginregels staan in `rules/AGENTS.md` en blijven compact (~190 tokens).
 
 ## Doel & Structuur
 Bronrepo van de tweetalige Google Antigravity-plugin **TL;DR** (`v0.1.0`) voor korte, directe antwoorden in Nederlands en Engels.
