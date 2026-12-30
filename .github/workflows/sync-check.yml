@@ -1,0 +1,15 @@
+name: Sync Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Controleer synchronisatie van skills en README-blokken
+        run: pwsh -NoProfile -File ./scripts/sync-skills.ps1 -Check

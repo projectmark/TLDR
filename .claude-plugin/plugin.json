@@ -1,5 +1,6 @@
 {
   "name": "tldr",
+  "displayName": "TL;DR",
   "description": "Short, direct, scannable replies in English and Dutch with zero AI filler. / Korte, directe antwoorden in Nederlands en Engels zonder AI-vulwoorden.",
   "version": "0.3.1",
   "author": {

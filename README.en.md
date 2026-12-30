@@ -244,7 +244,7 @@ Produce brief, direct, scannable replies in the user's language with zero filler
 ## Gotchas
 
 - Answer only the main question; no tangents or unprompted alternatives.
-- Do not override explicit user formatting or length requests.
+- Defer to saved language or profile instructions for wording, and do not override explicit user formatting or length requests.
 ```
 
 </details>

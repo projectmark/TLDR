@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Genereert of controleert claude-skill/tldr/SKILL.md en claude-skill/tldr.zip vanuit rules/AGENTS.md.
+    Genereert of controleert claude-skill/tldr/SKILL.md, claude-skill/tldr.zip en de README-kopieerblokken vanuit rules/AGENTS.md en gemini-skill/tldr/SKILL.md.
 #>
 [CmdletBinding()]
 param(
@@ -12,9 +12,11 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $rootDir = Split-Path -Parent $PSScriptRoot
-$rulesPath = Join-Path $rootDir 'rules\AGENTS.md'
-$claudeCodeSkillPath = Join-Path $rootDir 'claude-skill\tldr\SKILL.md'
-$claudeZipPath = Join-Path $rootDir 'claude-skill\tldr.zip'
+$rulesPath = [System.IO.Path]::Combine($rootDir, 'rules', 'AGENTS.md')
+$geminiSkillPath = [System.IO.Path]::Combine($rootDir, 'gemini-skill', 'tldr', 'SKILL.md')
+$claudeCodeSkillPath = [System.IO.Path]::Combine($rootDir, 'claude-skill', 'tldr', 'SKILL.md')
+$claudeZipPath = [System.IO.Path]::Combine($rootDir, 'claude-skill', 'tldr.zip')
+$readmeFiles = @('README.md', 'README.en.md')
 
 $utf8 = [System.Text.UTF8Encoding]::new($false)
 
@@ -37,6 +39,9 @@ function Test-ByteArrayEqual {
 $rawRules = [System.IO.File]::ReadAllText($rulesPath, $utf8)
 $body = ($rawRules -replace "`r`n", "`n").TrimEnd() + "`n"
 
+$rawGemini = [System.IO.File]::ReadAllText($geminiSkillPath, $utf8)
+$geminiBlock = ($rawGemini -replace "`r`n", "`n").TrimEnd()
+
 $codeFrontmatter = @(
     '---'
     'name: tldr'
@@ -52,8 +57,18 @@ $aiFrontmatter = @(
     '---'
 ) -join "`n"
 
-$expectedCodeBytes = $utf8.GetBytes("$codeFrontmatter`n`n$body")
-$expectedAiBytes = $utf8.GetBytes("$aiFrontmatter`n`n$body")
+$expectedCodeContent = "$codeFrontmatter`n`n$body"
+$expectedAiContent = "$aiFrontmatter`n`n$body"
+
+$expectedCodeBytes = $utf8.GetBytes($expectedCodeContent)
+$expectedAiBytes = $utf8.GetBytes($expectedAiContent)
+
+$expectedReadmeBlocks = @(
+    @{ Label = 'universele basisinstructie (rules/AGENTS.md)'; Content = $body.TrimEnd("`n") },
+    @{ Label = 'Claude Skill (tldr/SKILL.md)'; Content = $expectedAiContent.TrimEnd("`n") },
+    @{ Label = 'Gemini Skill (gemini-skill/tldr/SKILL.md)'; Content = $geminiBlock }
+)
+$markdownBlockRegex = [regex]'(?ms)^```markdown\n(.*?)\n```$'
 
 if ($Check) {
     $ok = $true
@@ -98,11 +113,39 @@ if ($Check) {
         }
     }
 
+    foreach ($readmeName in $readmeFiles) {
+        $readmePath = [System.IO.Path]::Combine($rootDir, $readmeName)
+        if (-not (Test-Path $readmePath)) {
+            Write-Error "Ontbreekt: $readmeName" -ErrorAction Continue
+            $ok = $false
+            continue
+        }
+
+        $rawReadme = [System.IO.File]::ReadAllText($readmePath, $utf8)
+        $normalizedReadme = $rawReadme -replace "`r`n", "`n"
+        $blockMatches = $markdownBlockRegex.Matches($normalizedReadme)
+
+        if ($blockMatches.Count -ne $expectedReadmeBlocks.Count) {
+            Write-Error "Ongeldig aantal markdown-blokken in $readmeName (gevonden: $($blockMatches.Count), verwacht: $($expectedReadmeBlocks.Count))." -ErrorAction Continue
+            $ok = $false
+            continue
+        }
+
+        for ($i = 0; $i -lt $expectedReadmeBlocks.Count; $i++) {
+            $actualBlock = $blockMatches[$i].Groups[1].Value
+            $expectedBlock = $expectedReadmeBlocks[$i].Content
+            if ($actualBlock -cne $expectedBlock) {
+                Write-Error "Niet synchroon: $readmeName blok $($i + 1) ($($expectedReadmeBlocks[$i].Label))" -ErrorAction Continue
+                $ok = $false
+            }
+        }
+    }
+
     if (-not $ok) {
         exit 1
     }
 
-    Write-Output 'OK: Claude-skillbestanden zijn synchroon met rules/AGENTS.md.'
+    Write-Output 'OK: Claude-skillbestanden en README-kopieerblokken zijn synchroon.'
     exit 0
 }
 
@@ -129,4 +172,28 @@ try {
     $zip.Dispose()
 }
 
-Write-Output 'Gesynchroniseerd: claude-skill/tldr/SKILL.md en claude-skill/tldr.zip vanuit rules/AGENTS.md.'
+foreach ($readmeName in $readmeFiles) {
+    $readmePath = [System.IO.Path]::Combine($rootDir, $readmeName)
+    $rawReadme = [System.IO.File]::ReadAllText($readmePath, $utf8)
+    $usesCrlf = $rawReadme.Contains("`r`n")
+    $normalizedReadme = $rawReadme -replace "`r`n", "`n"
+    $blockMatches = $markdownBlockRegex.Matches($normalizedReadme)
+
+    if ($blockMatches.Count -ne $expectedReadmeBlocks.Count) {
+        throw "Ongeldig aantal markdown-blokken in $readmeName (gevonden: $($blockMatches.Count), verwacht: $($expectedReadmeBlocks.Count))."
+    }
+
+    $updatedReadme = $normalizedReadme
+    for ($i = $expectedReadmeBlocks.Count - 1; $i -ge 0; $i--) {
+        $contentGroup = $blockMatches[$i].Groups[1]
+        $updatedReadme = $updatedReadme.Substring(0, $contentGroup.Index) + $expectedReadmeBlocks[$i].Content + $updatedReadme.Substring($contentGroup.Index + $contentGroup.Length)
+    }
+
+    if ($usesCrlf) {
+        $updatedReadme = $updatedReadme -replace "`n", "`r`n"
+    }
+
+    [System.IO.File]::WriteAllText($readmePath, $updatedReadme, $utf8)
+}
+
+Write-Output 'Gesynchroniseerd: claude-skill/tldr/SKILL.md, claude-skill/tldr.zip en README-kopieerblokken.'
