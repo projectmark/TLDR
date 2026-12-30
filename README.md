@@ -55,7 +55,7 @@ Losse plugins voor **Google Antigravity** en **Claude Code**, plus één univers
 
 ## ℹ️ Overzicht
 
-In Antigravity en Claude Code kost een losse on-demand skill een extra tool-aanroep per gesprek. **TL;DR** draait daar daarom altijd actief met nul extra beurten. Voor Claude (app) en Gemini (app) is de **universele basisinstructie** in je profiel of Custom Style het snelst en zuinigst (nul extra beurten). Gebruik de losse skill alleen als je **TL;DR** liever op aanvraag inzet.
+In Antigravity en Claude Code kost een losse skill op aanvraag een extra tool-aanroep per gesprek. **TL;DR** is daar daarom altijd actief met nul extra beurten. Voor Claude (app) en Gemini (app) is de **universele basisinstructie** in je profiel of Custom Style het snelst en zuinigst (nul extra beurten). Gebruik de losse skill alleen als je **TL;DR** liever op aanvraag inzet.
 
 | Onderdeel | Pad | Omschrijving |
 | :--- | :--- | :--- |
@@ -77,7 +77,7 @@ In Antigravity en Claude Code kost een losse on-demand skill een extra tool-aanr
 
 ## 🚀 Gebruik
 
-Zodra **TL;DR** aan staat in Antigravity of Claude Code, gelden de regels voor elk antwoord. Vraag je expliciet om diepgang (zoals *'leg kort uit waarom'*), dan krijg je meer detail — nog steeds zonder opvulling.
+Zodra **TL;DR** aanstaat in Antigravity of Claude Code, gelden de regels voor elk antwoord. Vraag je expliciet om diepgang (zoals *'leg kort uit waarom'*), dan krijg je meer detail — nog steeds zonder opvulling.
 
 ### Voor / Na
 
@@ -131,7 +131,7 @@ Voer hetzelfde commando opnieuw uit om de plugin bij te werken. Beheer **TL;DR**
 
 ### Claude Code
 
-**TL;DR** is voor Claude Code opgezet als een volledig losse plugin (met eigen manifest, `claude-skill/` en `claude-hooks/`). De `SessionStart`-hook leest `rules/AGENTS.md` direct in bij het starten, hervatten, wissen of comprimeren van een sessie — zonder Node.js, extra afhankelijkheden of extra tool-aanroep, en betrouwbaar op Windows, macOS en Linux. `claude-skill/tldr/SKILL.md` zet `disable-model-invocation: true`, zodat de regels niet dubbel worden geladen terwijl `/tldr:tldr` handmatig oproepbaar blijft.
+**TL;DR** is voor Claude Code opgezet als een volledig losse plugin (met eigen manifest, `claude-skill/` en `claude-hooks/`). De `SessionStart`-hook leest `rules/AGENTS.md` direct in bij het starten, hervatten, wissen of comprimeren van een sessie. De hook werkt zonder Node.js, extra afhankelijkheden of extra tool-aanroep op Windows, macOS en Linux. `claude-skill/tldr/SKILL.md` zet `disable-model-invocation: true`, zodat Claude Code de regels niet dubbel laadt terwijl `/tldr:tldr` handmatig oproepbaar blijft.
 
 #### Direct installeren (Claude Code `v2.1.337` of nieuwer)
 
@@ -162,7 +162,7 @@ claude --plugin-dir ./TLDR
 
 ### Universele basisinstructie (alle AI-apps)
 
-Wil je de snelste en zuinigste altijd-actieve variant (nul extra beurten en laagste tokenverbruik)? Plak onderstaand blok één keer in je profielinstellingen:
+Wil je de snelste en zuinigste altijd-actieve variant (nul extra beurten en het laagste tokenverbruik)? Plak onderstaand blok één keer in je profielinstellingen:
 
 - **Claude (app):** *Settings → Profile → Personal preferences*, *Custom Styles* of *Project instructions*
 - **Gemini (app):** *Instellingen → Instructies voor Gemini* (*Saved info*)
@@ -218,7 +218,7 @@ Gebruik de losse, importeerbare versie [`gemini-skill/tldr/SKILL.md`](https://gi
 
 1. Open [gemini.google.com](https://gemini.google.com) en ga naar het tabblad **Vaardigheden**.
 2. Klik op **Maken ▾**, upload `gemini-skill/tldr/SKILL.md` in stap 1 en laat stap 2 (*Aanvullende bestanden*) leeg.
-3. Sla de vaardigheid op. Gebruik die automatisch of roep die op met `/` of `@`.
+3. Sla de vaardigheid op. Laat Gemini die automatisch gebruiken of roep die op met `/` of `@`.
 
 <details>
 <summary>Inhoud van gemini-skill/tldr/SKILL.md kopiëren</summary>
