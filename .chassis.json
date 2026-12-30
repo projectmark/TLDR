@@ -1,0 +1,16 @@
+{
+  "schema": "chassis/v1",
+  "projectType": "generic",
+  "displayName": "TL;DR",
+  "version": "0.1.0",
+  "blueprintVersion": "0.6.0",
+  "readmeLanguages": [
+    "nl",
+    "en"
+  ],
+  "recipes": [
+    "semver",
+    "git-workflow",
+    "readme-structure"
+  ]
+}
