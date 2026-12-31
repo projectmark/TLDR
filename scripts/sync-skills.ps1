@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Genereert of controleert claude-skill/tldr/SKILL.md, claude-skill/tldr.zip en de README-kopieerblokken vanuit rules/AGENTS.md en gemini-skill/tldr/SKILL.md.
+    Genereert of controleert claude-skill/tldr/SKILL.md vanuit rules/AGENTS.md, en claude-skill/tldr.zip plus de README-kopieerblokken vanuit gemini-skill/tldr/SKILL.md.
 #>
 [CmdletBinding()]
 param(
@@ -40,7 +40,8 @@ $rawRules = [System.IO.File]::ReadAllText($rulesPath, $utf8)
 $body = ($rawRules -replace "`r`n", "`n").TrimEnd() + "`n"
 
 $rawGemini = [System.IO.File]::ReadAllText($geminiSkillPath, $utf8)
-$geminiBlock = ($rawGemini -replace "`r`n", "`n").TrimEnd()
+$geminiBody = ($rawGemini -replace "`r`n", "`n").TrimEnd() + "`n"
+$geminiBlock = $geminiBody.TrimEnd("`n")
 
 $codeFrontmatter = @(
     '---'
@@ -53,18 +54,18 @@ $codeFrontmatter = @(
 $aiFrontmatter = @(
     '---'
     'name: tldr'
-    "description: Brief, direct, scannable replies in the user's language with zero filler. Apply by default unless overridden."
+    "description: Produce brief, direct, scannable responses in the user's language with no filler or preamble. Always use unless specified not to."
     '---'
 ) -join "`n"
 
 $expectedCodeContent = "$codeFrontmatter`n`n$body"
-$expectedAiContent = "$aiFrontmatter`n`n$body"
+$expectedAiContent = "$aiFrontmatter`n`n$geminiBody"
 
 $expectedCodeBytes = $utf8.GetBytes($expectedCodeContent)
 $expectedAiBytes = $utf8.GetBytes($expectedAiContent)
 
 $expectedReadmeBlocks = @(
-    @{ Label = 'universele basisinstructie (rules/AGENTS.md)'; Content = $body.TrimEnd("`n") },
+    @{ Label = 'universele basisinstructie (gemini-skill/tldr/SKILL.md)'; Content = $geminiBlock },
     @{ Label = 'Claude Skill (tldr/SKILL.md)'; Content = $expectedAiContent.TrimEnd("`n") },
     @{ Label = 'Gemini Skill (gemini-skill/tldr/SKILL.md)'; Content = $geminiBlock }
 )

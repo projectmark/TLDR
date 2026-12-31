@@ -10,8 +10,8 @@ Bronrepo van **TL;DR** (`v0.3.1`) voor korte, directe antwoorden in Nederlands e
 - `rules/AGENTS.md` — Eén gedeelde bron met compacte kernregels voor Antigravity en Claude Code (~145 tokens, conflictvrij met BetterDutchie).
 - `claude-hooks/hooks.json` — Windows-veilige `SessionStart`-hook die `rules/AGENTS.md` zonder Node.js-afhankelijkheid via `cat "$CLAUDE_PLUGIN_ROOT/rules/AGENTS.md"` rechtstreeks bij elke Claude Code-sessie injecteert (nul extra tool-aanroepen).
 - `claude-skill/tldr/SKILL.md` en `claude-skill/tldr.zip` — Handmatig oproepbare Claude Code-skill (`disable-model-invocation: true`) en kant-en-klaar uploadpakket voor Claude.ai (zonder `disable-model-invocation`, POSIX-pad `tldr/SKILL.md` in de ziproot).
-- `gemini-skill/tldr/SKILL.md` — Losse, importeerbare Google Gemini Skill (zonder YAML-frontmatter).
-- `scripts/sync-skills.ps1` — Genereert en controleert (`-Check`) `claude-skill/tldr/SKILL.md`, `claude-skill/tldr.zip` en de kopieerblokken in `README.md` en `README.en.md` vanuit `rules/AGENTS.md` en `gemini-skill/tldr/SKILL.md`.
+- `gemini-skill/tldr/SKILL.md` — Gedeelde instructiebron (zonder YAML-frontmatter) voor de Google Gemini Skill, de universele basisinstructie in beide README's en de inhoud van `claude-skill/tldr.zip`.
+- `scripts/sync-skills.ps1` — Genereert en controleert (`-Check`) `claude-skill/tldr/SKILL.md` vanuit `rules/AGENTS.md`, en `claude-skill/tldr.zip` plus de kopieerblokken in `README.md` en `README.en.md` vanuit `gemini-skill/tldr/SKILL.md`.
 - `scripts/install-plugin.ps1` en `scripts/install-plugin.sh` — Lokale installatie voor Antigravity naar `~/.gemini/config/plugins/tldr` via allowlist `INCLUDE_ITEMS` (inclusief opruimen van verborgen mappen in Bash).
 - `README.md` en `README.en.md` — Documentatie in Chassis-indeling met klikbare installatiebadges, één universeel kopieerblok en losse skill-instructies.
 
